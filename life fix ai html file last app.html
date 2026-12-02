@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeFix AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf2ff;--card:#fff;--ink:#0f2347;--mute:#52688a;--line:#d3e0f5;--teal:#1d4ed8;--saf:#e9a100;--red:#c2410c;--blue:#1d4ed8;--green:#15803d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b3a;--card:#12285a;--ink:#eaf2ff;--mute:#a8bde0;--line:#23407e;--teal:#60a5fa;--saf:#fbbf24;--red:#fb923c;--blue:#7aa2ff;--green:#4ade80}}
+:root[data-theme="dark"]{--bg:#0b1b3a;--card:#12285a;--ink:#eaf2ff;--mute:#a8bde0;--line:#23407e;--teal:#60a5fa;--saf:#fbbf24;--red:#fb923c;--blue:#7aa2ff;--green:#4ade80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#1d4ed8;color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:#0a2a6b}}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;max-width:1100px;margin:auto}
+.logo{font-weight:800;font-size:19px;letter-spacing:.2px}.logo b{color:#bfdbfe}
+.sp{flex:1}html[lang=ta] body{line-height:1.75}html[lang=ta] .tag,html[lang=ta] nav a{letter-spacing:0}.seg{display:flex;background:#ffffff33;border-radius:22px;padding:3px;gap:2px}.seg button{background:transparent;color:#fff;border-radius:18px;padding:5px 14px;font-weight:600}.seg button.on{background:#fff;color:#1d4ed8}.card .seg{background:var(--line)}.card .seg button{color:var(--ink)}.card .seg button.on{background:var(--teal);color:#fff}
+.lang{background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font:inherit}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 10px 8px;max-width:1100px;margin:auto;scrollbar-width:none}
+nav a{color:#cfe0e8;text-decoration:none;padding:6px 12px;border-radius:18px;white-space:nowrap;font-size:14px}
+nav a.on{background:#fff;color:#1d4ed8;font-weight:700}
+main{max-width:1100px;margin:auto;padding:16px 14px 40px}
+h1{font-size:24px;margin:6px 0 14px}h2{font-size:17px;margin:0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat{border-left:5px solid var(--c,var(--teal))}.stat .n{font-size:28px;font-weight:800}.stat .l{color:var(--mute);font-size:13px}
+.hero{background:linear-gradient(120deg,#2563eb,#1e3a8a);color:#fff;border-radius:14px;padding:26px 20px;margin-bottom:14px}
+.hero h1{font-size:28px;margin:0 0 6px}.hero p{margin:0 0 14px;opacity:.92;max-width:520px}
+button,.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.s{background:#fff;color:#1d4ed8}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.r{background:var(--red)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#fff;background:var(--c,var(--mute))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.item:last-child{border:0}
+.mute{color:var(--mute);font-size:13px}
+.bar-r{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 10px}.bar-r i{display:block;height:100%;background:var(--teal)}
+.tl{border-left:3px solid var(--line);margin-left:6px;padding-left:14px}.tl div{margin-bottom:10px;position:relative}.tl div:before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--teal)}
+.lv{display:flex;gap:4px;margin:8px 0}.lv span{flex:1;text-align:center;padding:6px 2px;font-size:12px;border-radius:6px;background:var(--line)}.lv span.on{background:var(--red);color:#fff;font-weight:700}
+.ph{height:110px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;border-bottom:1px solid var(--line);padding-top:6px}.chart div{flex:1;background:var(--teal);border-radius:4px 4px 0 0;position:relative;min-width:12px}.chart div span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mute)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:24px;z-index:9}
+.x{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><div class="logo">LifeFix <b>AI</b></div><div class="sp"></div><div class="seg" role="group" aria-label="Language"><button data-l="en" onclick="setL(this.dataset.l)">English</button><button data-l="ta" onclick="setL(this.dataset.l)">தமிழ்</button></div></div>
+ <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+var T={en:{home:"Home",dashboard:"Dashboard",report:"Report",mine:"My Complaints",season:"Seasonal Calendar",vol:"Volunteers",impact:"Impact Score",analytics:"Analytics",notif:"Notifications",logout:"Logout",
+tag:"Your voice. Your city. Fixed.",sub:"Report civic problems with a photo and location, track every action, and escalate automatically when deadlines are missed.",rep:"Report a problem",
+total:"Total",pending:"Pending",prog:"In Progress",resolved:"Resolved",rejected:"Rejected",recent:"Recent complaints",dept:"By department",area:"By area",
+title:"Title",cat:"Category",areaL:"Area",desc:"Description",photo:"Photo",loc:"Use my location",submit:"Submit complaint",search:"Search by ID or title…",all:"All",
+back:"Back",tl:"Activity history",esc:"Escalation level",left:"Time left",overdue:"Overdue",ba:"Before & after",before:"Before",after:"After",verify:"I confirm it is fixed",reopen:"Reopen complaint",assigned:"Assigned to",
+affected:"people affected",prio:"Priority",high:"High",med:"Medium",low:"Low",join:"Join",joined:"Joined",reg:"Register as volunteer",
+lv:["Local Officer","Dept Head","Higher Authority","Commissioner"],st:{Pending:"Pending",Progress:"In Progress",Resolved:"Resolved",Rejected:"Rejected"},
+cats:["Roads","Water","Drainage","Waste","Electricity","Others"],sent:"Complaint submitted. ID: ",ok:"Done",monthly:"Complaints per month",avg:"Avg resolution (days)",bye:"Logged out. Tap Home to sign in again.",none:"Nothing here yet.",
+vt:"Community drives",si:"Sign in",su:"Sign up",em:"Email",pw:"Password",nm:"Full name",rl:"Role",roles:["Citizen","Officer","Department Head","Administrator","Others"],no:"New here? Create an account",ha:"Have an account? Sign in",ws:"Sign in to report and track civic issues.",bad:"Enter a valid email and a password of 6+ characters."},
+ta:{home:"முகப்பு",dashboard:"டாஷ்போர்டு",report:"புகார்",mine:"என் புகார்கள்",season:"பருவ நாட்காட்டி",vol:"தன்னார்வலர்கள்",impact:"தாக்க மதிப்பெண்",analytics:"பகுப்பாய்வு",notif:"அறிவிப்புகள்",logout:"வெளியேறு",
+tag:"உங்கள் குரல். உங்கள் நகரம். தீர்வு.",sub:"புகைப்படம் மற்றும் இடத்துடன் புகார் அளியுங்கள், ஒவ்வொரு நடவடிக்கையையும் கண்காணியுங்கள். காலக்கெடு தவறினால் தானாக உயர் அதிகாரிக்கு செல்லும்.",rep:"புகார் அளி",
+total:"மொத்தம்",pending:"நிலுவை",prog:"நடைபெறுகிறது",resolved:"தீர்க்கப்பட்டது",rejected:"நிராகரிப்பு",recent:"சமீபத்திய புகார்கள்",dept:"துறை வாரியாக",area:"பகுதி வாரியாக",
+title:"தலைப்பு",cat:"வகை",areaL:"பகுதி",desc:"விவரம்",photo:"புகைப்படம்",loc:"என் இருப்பிடம்",submit:"புகாரை சமர்ப்பி",search:"ஐடி அல்லது தலைப்பு தேடு…",all:"அனைத்தும்",
+back:"பின்",tl:"செயல்பாட்டு வரலாறு",esc:"உயர்த்தல் நிலை",left:"மீதமுள்ள நேரம்",overdue:"காலக்கெடு கடந்தது",ba:"முன் & பின்",before:"முன்",after:"பின்",verify:"சரியாகிவிட்டது என உறுதி",reopen:"மீண்டும் திற",assigned:"ஒதுக்கப்பட்டவர்",
+affected:"பேர் பாதிப்பு",prio:"முன்னுரிமை",high:"உயர்",med:"நடுத்தர",low:"குறைவு",join:"சேர்",joined:"சேர்ந்தீர்கள்",reg:"தன்னார்வலராக பதிவு",
+lv:["உள்ளூர் அதிகாரி","துறைத் தலைவர்","உயர் அதிகாரி","ஆணையர்"],st:{Pending:"நிலுவை",Progress:"நடைபெறுகிறது",Resolved:"தீர்ந்தது",Rejected:"நிராகரிப்பு"},
+cats:["சாலை","குடிநீர்","வடிகால்","குப்பை","மின்சாரம்","மற்றவை"],sent:"புகார் பதிவானது. ஐடி: ",ok:"சரி",monthly:"மாதம் வாரியாக புகார்கள்",avg:"சராசரி தீர்வு (நாட்கள்)",bye:"வெளியேறினீர்கள். மீண்டும் உள்நுழைய முகப்பைத் தட்டவும்.",none:"இன்னும் எதுவும் இல்லை.",
+vt:"சமூகப் பணிகள்",si:"உள்நுழை",su:"பதிவு செய்",em:"மின்னஞ்சல்",pw:"கடவுச்சொல்",nm:"முழு பெயர்",rl:"பங்கு",roles:["குடிமகன்","அதிகாரி","துறைத் தலைவர்","நிர்வாகி","மற்றவை"],no:"புதியவரா? கணக்கு உருவாக்கு",ha:"கணக்கு உள்ளதா? உள்நுழை",ws:"புகார் அளிக்கவும் கண்காணிக்கவும் உள்நுழையுங்கள்.",bad:"சரியான மின்னஞ்சலும் 6+ எழுத்து கடவுச்சொல்லும் உள்ளிடவும்."}};
+Object.assign(T.en,{ct:"I am a",cats6:["Student","Resident","Worker","Shopkeeper","Senior Citizen","General Public"],dbr:["Citizen dashboard","Officer dashboard","Department head dashboard","Admin dashboard","General dashboard"],oth:"Others",rt:"Enter a title for the complaint.",bn:"Enter your full name.",wl:"Welcome, ",mo:["Jul","Aug","Sep","Oct","Nov","Dec"],dn:["Highways","Water Board","Storm Water","Sanitation","Electricity"],am:{},
+vn:[["Lake clean-up drive","Sat 7 AM · Adyar"],["Drain desilting before monsoon","Sun 8 AM · Velachery"],["Tree planting","Next Sat · T. Nagar"]],
+sn:[["🌧","Monsoon drainage","Oct–Dec","Clear drains before heavy rain. Watch Velachery and Adyar."],["💧","Water shortage","Apr–Jun","Expect high tanker demand. Report leaks early."],["🛣","Road damage","Nov–Jan","Post-rain potholes peak. Report with photos."],["🗑","Waste build-up","Festival weeks","Extra pickups needed near markets."],["🩺","Public health","Rainy weeks","Stagnant water raises dengue risk."]],
+n_esc:"Complaint {0} escalated to Higher Authority",n_asg:"Officer {1} assigned to {0}",n_res:"{0} marked resolved – please verify",n_dl:"Deadline in 6 hours for {0}",n_rej:"Complaint {0} rejected: duplicate",n_new:"New complaint {0} submitted",n_reo:"{0} reopened",
+l_sub:"Complaint submitted by citizen",l_asg:"Auto-assigned to {0}",l_start:"Officer {0} started work",l_esc:"Deadline missed – escalated to Higher Authority",l_ver:"Citizen verified the fix",l_reo:"Citizen reopened the complaint"});
+Object.assign(T.ta,{ct:"நான் ஒரு",cats6:["மாணவர்","குடியிருப்பாளர்","தொழிலாளர்","கடைக்காரர்","மூத்த குடிமக்கள்","பொதுமக்கள்"],dbr:["குடிமகன் டாஷ்போர்டு","அதிகாரி டாஷ்போர்டு","துறைத் தலைவர் டாஷ்போர்டு","நிர்வாகி டாஷ்போர்டு","பொது டாஷ்போர்டு"],oth:"மற்றவை",rt:"புகாரின் தலைப்பை உள்ளிடவும்.",bn:"உங்கள் முழு பெயரை உள்ளிடவும்.",wl:"வரவேற்கிறோம், ",mo:["ஜூலை","ஆக.","செப்.","அக்.","நவ.","டிச."],dn:["நெடுஞ்சாலைத் துறை","குடிநீர் வாரியம்","மழைநீர் வடிகால்","துப்புரவுத் துறை","மின்சாரத் துறை"],am:{"T. Nagar":"தி. நகர்","Adyar":"அடையாறு","Velachery":"வேளச்சேரி"},
+vn:[["ஏரி தூய்மைப் பணி","சனி காலை 7 · அடையாறு"],["பருவமழைக்கு முன் வடிகால் தூர்வாரல்","ஞாயிறு காலை 8 · வேளச்சேரி"],["மரம் நடுதல்","அடுத்த சனி · தி. நகர்"]],
+sn:[["🌧","பருவமழை வடிகால் சிக்கல்","அக்–டிச","கனமழைக்கு முன் வடிகால்களைத் தூய்மைப்படுத்துங்கள். வேளச்சேரி, அடையாறு கவனம்."],["💧","குடிநீர்த் தட்டுப்பாடு","ஏப்–ஜூன்","லாரி தண்ணீர் தேவை அதிகரிக்கும். கசிவுகளை முன்பே தெரிவியுங்கள்."],["🛣","சாலைச் சேதம்","நவ–ஜன","மழைக்குப் பின் குழிகள் அதிகரிக்கும். புகைப்படத்துடன் புகாரளியுங்கள்."],["🗑","குப்பை தேக்கம்","பண்டிகை வாரங்கள்","சந்தைகளுக்கு அருகே கூடுதல் குப்பை அகற்றல் தேவை."],["🩺","பொது சுகாதாரம்","மழை வாரங்கள்","தேங்கிய நீரால் டெங்கு அபாயம் அதிகரிக்கும்."]],
+n_esc:"புகார் {0} உயர் அதிகாரிக்கு உயர்த்தப்பட்டது",n_asg:"{0} புகாருக்கு அதிகாரி {1} நியமிக்கப்பட்டார்",n_res:"{0} தீர்க்கப்பட்டது – உறுதிப்படுத்தவும்",n_dl:"{0} புகாரின் காலக்கெடுவுக்கு 6 மணி நேரம் மட்டுமே உள்ளது",n_rej:"புகார் {0} நிராகரிக்கப்பட்டது: மறுபதிவு",n_new:"புதிய புகார் {0} பதிவானது",n_reo:"{0} மீண்டும் திறக்கப்பட்டது",
+l_sub:"குடிமகன் புகாரைப் பதிவு செய்தார்",l_asg:"{0} துறைக்குத் தானாக ஒதுக்கப்பட்டது",l_start:"அதிகாரி {0} பணியைத் தொடங்கினார்",l_esc:"காலக்கெடு தவறியது – உயர் அதிகாரிக்கு உயர்த்தப்பட்டது",l_ver:"குடிமகன் சரிசெய்யப்பட்டதை உறுதி செய்தார்",l_reo:"குடிமகன் புகாரை மீண்டும் திறந்தார்"});
+function fm(s,a){return s.replace(/\{(\d)\}/g,function(m,i){return a[i]})}
+function dn(x){return t("dn")[depts.indexOf(x)]||t("oth")}
+function am(a){return t("am")[a]||a}
+function lg(e){return fm(t(e[1]),[e[1]=="l_asg"?dn(e[2]):e[2]])}
+var L=localStorage_get()||"en";function localStorage_get(){try{return localStorage.getItem("nk_lang")}catch(e){return null}}
+var t=function(k){return T[L][k]},now=Date.now(),H=3600000;
+var D=[{id:"NK-1001",ti:"Pothole on Anna Salai",c:0,a:"T. Nagar",p:420,s:"Progress",lv:1,dl:now+30*H,dept:"Highways",off:"R. Karthik"},
+{id:"NK-1002",ti:"Water leak near bus stand",c:1,a:"Adyar",p:900,s:"Pending",lv:2,dl:now-20*H,dept:"Water Board",off:"S. Meena"},
+{id:"NK-1003",ti:"Overflowing drain",c:2,a:"Velachery",p:1500,s:"Progress",lv:0,dl:now+60*H,dept:"Storm Water",off:"M. Arun"},
+{id:"NK-1004",ti:"Garbage not collected",c:3,a:"T. Nagar",p:260,s:"Resolved",lv:0,dl:now-5*H,dept:"Sanitation",off:"K. Divya"},
+{id:"NK-1005",ti:"Street light out",c:4,a:"Adyar",p:120,s:"Rejected",lv:0,dl:now+10*H,dept:"Electricity",off:"V. Ravi"}];
+D.forEach(function(d){d.log=[[now-72*H,"l_sub"],[now-70*H,"l_asg",d.dept],[now-48*H,"l_start",d.off]]});
+D[1].log.push([now-1*H,"l_esc"]);
+var depts=["Highways","Water Board","Storm Water","Sanitation","Electricity"],DC=["#1d4ed8","#0f766e","#7c3aed","#15803d","#e9a100"];
+var NT=[["n_esc","NK-1002"],["n_asg","NK-1001","R. Karthik"],["n_res","NK-1004"],["n_dl","NK-1003"],["n_rej","NK-1005"]];
+var vols=[["v1",34],["v2",21],["v3",58]];
+var joined={},filter="All",q="",sel=null,SC={Pending:"#e9a100",Progress:"#1d4ed8",Resolved:"#15803d",Rejected:"#c2410c"};
+var pages=["home","dashboard","report","mine","season","vol","impact","analytics","notif","logout"];
+var $=function(s){return document.querySelector(s)};
+function cnt(s){return D.filter(function(d){return d.s==s}).length}
+function pr(p){return p>=1000?["high",SC.Rejected]:p>=300?["med",SC.Pending]:["low",SC.Resolved]}
+function left(d){var h=Math.round((d.dl-Date.now())/H);return h<0?'<span style="color:var(--red);font-weight:700">'+t("overdue")+" "+(-h)+"h</span>":h+"h"}
+function toast(m){var e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
+function row(d){var p=pr(d.p);return '<div class="item" onclick="openC(\''+d.id+'\')"><div class="row"><b>'+d.id+'</b><span class="tag" style="--c:'+SC[d.s]+'">'+t("st")[d.s]+'</span><span class="tag" style="--c:'+p[1]+'">'+t(p[0])+'</span></div><div>'+d.ti+'</div><div class="mute">'+t("cats")[d.c]+' · '+am(d.a)+' · '+t("left")+': '+left(d)+'</div></div>'}
+function bars(items,total){return items.map(function(i){return '<div class="row" style="justify-content:space-between"><span>'+i[0]+'</span><b>'+i[1]+'</b></div><div class="bar-r"><i style="width:'+(total?i[1]*100/total:0)+'%"></i></div>'}).join("")}
+var V={
+home:function(){return '<div class="hero"><h1>'+t("tag")+'</h1><p>'+t("sub")+'</p><a class="btn s" href="#report">'+t("rep")+'</a></div><div class="grid">'+["total","pending","prog","resolved"].map(function(k,i){var n=[D.length,cnt("Pending"),cnt("Progress"),cnt("Resolved")][i];return '<div class="card stat" style="--c:'+[SC.Progress,SC.Pending,SC.Progress,SC.Resolved][i]+'"><div class="n">'+n+'</div><div class="l">'+t(k)+'</div></div>'}).join("")+'</div>'},
+dashboard:function(){var s=[["total",D.length,"#0f766e"],["pending",cnt("Pending"),SC.Pending],["prog",cnt("Progress"),SC.Progress],["resolved",cnt("Resolved"),SC.Resolved],["rejected",cnt("Rejected"),SC.Rejected]];
+ var da=depts.map(function(x){return[dn(x),D.filter(function(d){return d.dept==x}).length]}),ar={};D.forEach(function(d){ar[d.a]=(ar[d.a]||0)+1});
+ return '<h1>'+t("dbr")[U.ri]+'</h1><p class="mute">'+U.n+(U.c>=0?' · '+t("cats6")[U.c]:'')+'</p><div class="grid">'+s.map(function(x){return '<div class="card stat" style="--c:'+x[2]+'"><div class="n">'+x[1]+'</div><div class="l">'+t(x[0])+'</div></div>'}).join("")+'</div><div class="grid2" style="margin-top:12px"><div class="card"><h2>'+t("dept")+'</h2>'+bars(da,D.length)+'</div><div class="card"><h2>'+t("area")+'</h2>'+bars(Object.keys(ar).map(function(k){return[am(k),ar[k]]}),D.length)+'</div></div><div class="card" style="margin-top:12px"><h2>'+t("recent")+'</h2>'+D.slice(0,3).map(row).join("")+'</div>'},
+report:function(){return '<h1>'+t("report")+'</h1><div class="card"><label>'+t("title")+'</label><input id="f1"><label>'+t("cat")+'</label><select id="f2">'+t("cats").map(function(c,i){return '<option value="'+i+'">'+c+'</option>'}).join("")+'</select><label>'+t("areaL")+'</label><input id="f3"><label>'+t("desc")+'</label><textarea id="f4" rows="3"></textarea><label>'+t("photo")+'</label><input type="file" accept="image/*"><div style="margin:12px 0" class="row"><button class="btn o" onclick="geo()">'+t("loc")+'</button><span class="mute" id="gl"></span></div><button onclick="sub()">'+t("submit")+'</button></div>'},
+mine:function(){var l=D.filter(function(d){return(filter=="All"||d.s==filter)&&(cf=="All"||d.c==cf)&&(d.id+d.ti).toLowerCase().indexOf(q.toLowerCase())>-1});
+ return '<h1>'+t("mine")+'</h1><input id="sq" placeholder="'+t("search")+'" value="'+q+'" oninput="q=this.value;go(1)" style="margin-bottom:8px"><select onchange="cf=this.value;go()" style="margin-bottom:8px"><option value="All">'+t("all")+' · '+t("cat")+'</option>'+t("cats").map(function(c,i){return '<option value="'+i+'"'+(String(cf)==String(i)?' selected':'')+'>'+c+'</option>'}).join("")+'</select><div class="row" style="margin-bottom:8px">'+["All","Pending","Progress","Resolved","Rejected"].map(function(f){return '<button class="btn '+(f==filter?"":"o")+'" onclick="filter=\''+f+'\';go()">'+(f=="All"?t("all"):t("st")[f])+'</button>'}).join("")+'</div><div class="card">'+(l.map(row).join("")||t("none"))+'</div>'},
+detail:function(){var d=D.filter(function(x){return x.id==sel})[0],p=pr(d.p);
+ return '<button class="btn o" onclick="sel=null;go()">‹ '+t("back")+'</button><h1 style="margin-top:12px">'+d.id+' · '+d.ti+'</h1><div class="grid2"><div class="card"><div class="row"><span class="tag" style="--c:'+SC[d.s]+'">'+t("st")[d.s]+'</span><span class="tag" style="--c:'+p[1]+'">'+t("prio")+': '+t(p[0])+'</span></div><p>'+t("assigned")+': <b>'+dn(d.dept)+' / '+d.off+'</b><br>'+t("left")+': '+left(d)+'</p><b>'+t("esc")+'</b><div class="lv">'+t("lv").map(function(n,i){return '<span class="'+(i==d.lv?"on":"")+'">'+n+'</span>'}).join("")+'</div></div><div class="card"><h2>'+t("ba")+'</h2><div class="grid"><div><div class="ph" style="background:#7f1d1d">'+t("before")+'</div></div><div><div class="ph" style="background:#166534">'+t("after")+'</div></div></div><div class="row" style="margin-top:10px"><button onclick="act(\''+d.id+'\',1)">'+t("verify")+'</button><button class="btn r" onclick="act(\''+d.id+'\',0)">'+t("reopen")+'</button></div></div></div><div class="card" style="margin-top:12px"><h2>'+t("tl")+'</h2><div class="tl">'+d.log.map(function(e){return '<div><b>'+new Date(e[0]).toLocaleString(L=="ta"?"ta-IN":"en-IN")+'</b><br>'+lg(e)+'</div>'}).join("")+'</div></div>'},
+season:function(){var s=[["🌧","Monsoon drainage","Oct–Dec","Clear drains before heavy rain. Watch Velachery and Adyar.","Monsoon drainage"],["💧","Water shortage","Apr–Jun","Expect tanker demand. Report leaks early.",""],["🛣","Road damage","Nov–Jan","Post-rain potholes peak. Report with photos.",""],["🗑","Waste build-up","Festival weeks","Extra pickup needed near markets.",""],["🩺","Public health","Rainy weeks","Stagnant water raises dengue risk.",""]];
+ return '<h1>'+t("season")+'</h1><div class="grid2">'+s.map(function(x){return '<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><span class="tag" style="--c:'+SC.Pending+';color:#12263a">'+x[2]+'</span><p>'+x[3]+'</p></div>'}).join("")+'</div>'},
+vol:function(){return '<h1>'+t("vol")+'</h1><button class="btn s" onclick="toast(\''+t("ok")+'\')">'+t("reg")+'</button><h2 style="margin-top:16px">'+t("vt")+'</h2><div class="grid2">'+vols.map(function(v,i){return '<div class="card"><h2>'+t("vn")[i][0]+'</h2><div class="mute">'+t("vn")[i][1]+'</div><p><b>'+(v[1]+(joined[i]?1:0))+'</b> '+t("vol")+'</p><button class="btn '+(joined[i]?"o":"")+'" onclick="joined['+i+']=!joined['+i+'];go()">'+(joined[i]?t("joined"):t("join"))+'</button></div>'}).join("")+'</div>'},
+impact:function(){var l=D.slice().sort(function(a,b){return b.p-a.p});return '<h1>'+t("impact")+'</h1><div class="card">'+l.map(function(d){var p=pr(d.p);return '<div class="item" onclick="openC(\''+d.id+'\')"><div class="row" style="justify-content:space-between"><b>'+d.ti+'</b><span class="tag" style="--c:'+p[1]+'">'+t(p[0])+'</span></div><div class="mute">'+d.p+' '+t("affected")+'</div><div class="bar-r"><i style="width:'+Math.min(100,d.p/15)+'%;background:'+p[1]+'"></i></div></div>'}).join("")+'</div>'},
+analytics:function(){var m=[["Jul",12],["Aug",18],["Sep",15],["Oct",26],["Nov",31],["Dec",D.length]],mx=31;
+ return '<h1>'+t("analytics")+'</h1><div class="grid2"><div class="card"><h2>'+t("monthly")+'</h2><div class="chart" style="margin-bottom:24px">'+m.map(function(x,i){return '<div style="height:'+x[1]*100/mx+'%"><span>'+t("mo")[i]+'</span></div>'}).join("")+'</div></div><div class="card"><h2>'+t("avg")+'</h2>'+bars([[dn("Highways"),4],[dn("Water Board"),6],[dn("Storm Water"),9],[dn("Sanitation"),2],[dn("Electricity"),3]],10)+'</div></div>'},
+notif:function(){return '<h1>'+t("notif")+'</h1><div class="card">'+NT.map(function(n){return '<div class="item">🔔 '+fm(t(n[0]),n.slice(1))+'</div>'}).join("")+'</div>'},
+logout:function(){return '<h1>'+t("logout")+'</h1><div class="card">'+t("bye")+'</div>'}};
+function go(keep){var h=(location.hash||"#home").slice(1);if(pages.indexOf(h)<0)h="home";
+ if(h=="logout"){U=null;location.hash="#home";h="home"}
+ if(!U){showLogin();return}
+ document.querySelector("header").style.display="";
+ $("#nav").innerHTML=pages.map(function(p){return '<a href="#'+p+'" class="'+(p==h?"on":"")+'">'+t(p=="mine"?"mine":p=="vol"?"vol":p=="notif"?"notif":p=="season"?"season":p)+'</a>'}).join("");
+ document.querySelectorAll("header .seg button").forEach(function(b){b.className=b.dataset.l==L?"on":""});
+ $("#app").innerHTML=(h=="mine"&&sel)?V.detail():V[h]();
+ if(keep==1){var e=$("#sq");if(e){e.focus();e.setSelectionRange(q.length,q.length)}}else if(keep!=3)window.scrollTo(0,0)}
+function setL(l){L=l;try{localStorage.setItem("nk_lang",l)}catch(e){}document.documentElement.lang=l;go(3)}
+V.season=function(){return '<h1>'+t("season")+'</h1><div class="grid2">'+t("sn").map(function(x){return '<div class="card"><h2>'+x[0]+' '+x[1]+'</h2><span class="tag" style="--c:'+SC.Pending+';color:#12263a">'+x[2]+'</span><p>'+x[3]+'</p></div>'}).join("")+'</div>'};
+var U=null,mode="si",cf="All";
+function tg(){L=L=="en"?"ta":"en";try{localStorage.setItem("nk_lang",L)}catch(e){}document.documentElement.lang=L;go()}
+function showLogin(){document.querySelector("header").style.display="none";var su=mode=="su";
+ $("#app").innerHTML='<div style="background:linear-gradient(160deg,#2563eb,#1e3a8a);margin:-16px -14px;padding:6vh 14px;min-height:100vh"><div class="card" style="max-width:400px;margin:auto"><div class="row" style="justify-content:space-between"><div class="logo" style="font-size:24px;color:var(--teal)">LifeFix <b style="color:#60a5fa">AI</b></div><div class="seg"><button data-l="en" class="'+(L=="en"?"on":"")+'" onclick="setL(this.dataset.l)">English</button><button data-l="ta" class="'+(L=="ta"?"on":"")+'" onclick="setL(this.dataset.l)">தமிழ்</button></div></div><h1 style="margin-top:14px">'+t(su?"su":"si")+'</h1><p class="mute">'+t("ws")+'</p>'+(su?'<label>'+t("nm")+'</label><input id="ln"><label>'+t("ct")+'</label><select id="lc">'+t("cats6").map(function(r){return '<option>'+r+'</option>'}).join("")+'</select>':'')+'<label>'+t("em")+'</label><input id="le" type="email"><label>'+t("pw")+'</label><input id="lp" type="password"><label>'+t("rl")+'</label><select id="lr">'+t("roles").map(function(r){return '<option>'+r+'</option>'}).join("")+'</select><p id="lerr" style="color:var(--red)"></p><button style="width:100%" onclick="doLogin()">'+t(su?"su":"si")+'</button><p style="text-align:center"><a href="#" onclick="mode=\''+(su?"si":"su")+'\';go();return false">'+t(su?"ha":"no")+'</a></p></div></div>'}
+function doLogin(){var e=$("#le").value.trim(),p=$("#lp").value,n=$("#ln"),c=$("#lc");if(n&&!n.value.trim()){$("#lerr").textContent=t("bn");return}if(e.indexOf("@")<1||p.length<6){$("#lerr").textContent=t("bad");return}U={n:(n&&n.value.trim())||e.split("@")[0],ri:$("#lr").selectedIndex,c:c?c.selectedIndex:-1};location.hash="#home";go();toast(t("wl")+U.n)}
+function openC(id){sel=id;location.hash="#mine";go()}
+function geo(){$("#gl").textContent="13.0827, 80.2707 ✓"}
+function sub(){var ti=$("#f1").value.trim();if(!ti){$("#f1").focus();toast(t("rt"));return}var id="NK-"+(1001+D.length);
+ var dp=Number($("#f2").value);D.unshift({id:id,ti:ti,c:dp,a:$("#f3").value||"—",p:150,s:"Pending",lv:0,dl:Date.now()+72*H,dept:depts[dp],off:"Auto-assigned",log:[[Date.now(),"l_sub"],[Date.now(),"l_asg",depts[dp]]]});
+ NT.unshift(["n_new",id]);toast(t("sent")+id);openC(id)}
+function act(id,ok){var d=D.filter(function(x){return x.id==id})[0];if(ok){d.s="Resolved";d.log.push([Date.now(),"l_ver"])}else{d.s="Progress";d.dl=Date.now()+48*H;d.log.push([Date.now(),"l_reo"]);NT.unshift(["n_reo",id])}toast(t("ok"));go()}
+
+window.addEventListener("hashchange",function(){sel=null;go()});document.documentElement.lang=L;go();
+</script>
+</body>
+</html>
